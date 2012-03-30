@@ -1,5 +1,8 @@
 Ainda não tenho um Coding Style pronto, então vou colocando aqui algumas dicas que eu lembrar até que forme-se um guia legal.
 
+## Interatividade zero
+
+Não faça funções interativas. Todas as Funções ZZ devem funcionar sem necessitar de intervenção do usuário durante a execução. Digitou o comando, obtém a resposta. E é isso.
 
 ## Não use shift N
 
