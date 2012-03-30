@@ -17,6 +17,12 @@ cat /etc/passwd |
     sed 's/.*/O nome do root: &/'
 ```
 
+## Opções de linha de comando
+
+Se sua função precisar de opções de linha de comando, siga o formato GNU, com opções curtas (`-a`, `-e`) e/ou longas (`--atualiza`).
+
+Prefira sempre nomes em português.
+
 ## Interatividade zero
 
 Não faça funções interativas. Todas as Funções ZZ devem funcionar sem necessitar de intervenção do usuário durante a execução.
