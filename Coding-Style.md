@@ -1,5 +1,22 @@
 Ainda não tenho um Coding Style pronto, então vou colocando aqui algumas dicas que eu lembrar até que forme-se um guia legal.
 
+## Alinhamento
+
+Sempre deixe o código bem alinhado, espaçado e comentado. Basta olhar as funções atuais e fazer igual. Assim você facilita o entendimento do seu código para os leitores. Maçarocas e oneliners não são bem-vindos.
+
+- Use o Tab para alinhar blocos (indent)
+- Somente um comando por linha
+- Comente o que faz um trecho de código
+- Comente linhas mais complicadas de entender
+- Procure limitar as linhas a 78 colunas no máximo (opcional)
+- Lembre-se que você pode quebrar comandos após o pipe sem precisar escapar:
+```
+cat /etc/passwd |
+    grep '^root' |
+    cut -d : -f 4 |
+    sed 's/.*/O nome do root: &/'
+```
+
 ## Interatividade zero
 
 Não faça funções interativas. Todas as Funções ZZ devem funcionar sem necessitar de intervenção do usuário durante a execução.
