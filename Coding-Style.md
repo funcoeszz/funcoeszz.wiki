@@ -2,7 +2,15 @@ Ainda não tenho um Coding Style pronto, então vou colocando aqui algumas dicas
 
 ## Interatividade zero
 
-Não faça funções interativas. Todas as Funções ZZ devem funcionar sem necessitar de intervenção do usuário durante a execução. Digitou o comando, obtém a resposta. E é isso.
+Não faça funções interativas. Todas as Funções ZZ devem funcionar sem necessitar de intervenção do usuário durante a execução.
+
+Digitou o comando, obtém a resposta. E é isso.
+
+## Não use comandos específicos da plataforma
+
+Evite ao máximo usar comandos específicos de um sistema operacional. Lembre-se que as funções rodam em Linux, Unix, Mac e até no Windows (via Cygwin).
+
+Use os comandos padrão (sed, grep, find) que ela rodará em qualquer máquina. Porém atente que, mesmo nos comandos padrão, podem haver opções (geralmente GNU) que só funcionam no Linux mas não nos Unix. Seja conservador, usar a mais-nova-opção-bacanosa não é bom para a portabilidade.
 
 ## Não use shift N
 
