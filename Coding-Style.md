@@ -23,6 +23,14 @@ cat /etc/passwd |
 - Use somente variáveis locais. Sempre use o comando `local` no início da função, assim você não polui a shell do usuário com variáveis globais.
 - Prefira sempre nomes em português (sem acentos).
 
+## Nome da função
+
+- O nome da função será sempre `zz[a-z0-9]+`.
+- Não use acentuação, hífen, underscore, pontuação nem letras maiúsculas.
+- Procure escolher um nome descritivo e curto para a função.
+- Se a função for de tradução ou pesquisa em dicionários, seu prefixo deve ser `zzdic`.
+- Prefira sempre nomes em português (sem acentos).
+
 ## Opções de linha de comando
 
 - Ao criar opções, siga o formato GNU, com opções curtas (`-a`, `-e`) e/ou longas (`--atualiza`).
