@@ -4,11 +4,11 @@ Ainda não tenho um Coding Style pronto, então vou colocando aqui algumas dicas
 
 Sempre deixe o código bem alinhado, espaçado e comentado. Basta olhar as funções atuais e fazer igual. Assim você facilita o entendimento do seu código para os leitores. Maçarocas e oneliners não são bem-vindos.
 
-- Use o Tab para alinhar blocos (indent)
-- Somente um comando por linha
-- Comente o que faz um trecho de código
-- Comente linhas mais complicadas de entender
-- Procure limitar as linhas a 78 colunas no máximo (opcional)
+- Use o Tab para alinhar blocos (indent).
+- Somente um comando por linha.
+- Comente o que faz um trecho de código.
+- Comente linhas mais complicadas de entender.
+- Procure limitar as linhas a 78 colunas no máximo. (opcional)
 - Lembre-se que você pode quebrar comandos após o pipe sem precisar escapar:
 ```
 cat /etc/passwd |
@@ -17,11 +17,16 @@ cat /etc/passwd |
     sed 's/.*/O nome do root: &/'
 ```
 
+## Variáveis
+
+- Use somente letras minúsculas no nome das variáveis.
+- Use somente variáveis locais. Sempre use o comando `local` no início da função, assim você não polui a shell do usuário com variáveis globais.
+- Prefira sempre nomes em português (sem acentos).
+
 ## Opções de linha de comando
 
-Se sua função precisar de opções de linha de comando, siga o formato GNU, com opções curtas (`-a`, `-e`) e/ou longas (`--atualiza`).
-
-Prefira sempre nomes em português.
+- Ao criar opções, siga o formato GNU, com opções curtas (`-a`, `-e`) e/ou longas (`--atualiza`).
+- Prefira sempre nomes em português (sem acentos).
 
 ## Interatividade zero
 
