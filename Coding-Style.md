@@ -52,6 +52,20 @@ Não faça funções interativas. Todas as Funções ZZ devem funcionar sem nece
 
 Digitou o comando, obtém a resposta. E é isso.
 
+## Resultado via STDOUT, claro, sucinto e organizado
+
+O resultado da função geralmente é um texto, e este texto deve ser de fácil leitura e manipulação. O resultado pode ser usado como entrada para outro comando, ou ainda, pode ser lido por um leitor de telas para deficientes visuais.
+
+Assim sendo, mande sempre para a tela (STDOUT) e não floreie.
+
+Não coloque nenhum tipo de frufru no resultado da função: texto explicativo, adornos visuais, linhas em branco ao redor, nada. Devolva somente a informação que o usuário deseja. Menos é mais.
+
+A função precisa retornar uma data? Devolva simplesmente: `31/12/1999`. E só, mais nada. É totalmente desnecessário fazer algo como: `A data calculada é 31/12/1999`.
+
+A função precisa retornar duas datas? Coloque uma em cada linha. Simples assim. Fica fácil para ler e para outro programa obter cada data (no caso, linha) separadamente.
+
+Se a função precisa retornar os dados em colunas, digamos Data, Nome e URL, use o TAB como separador das colunas. Ele é o separador padrão dos comandos do sistema: cut, paste, sort, ...
+
 ## Não use comandos específicos da plataforma
 
 Evite ao máximo usar comandos específicos de um sistema operacional. Lembre-se que as funções rodam em Linux, Unix, Mac e até no Windows (via Cygwin).
