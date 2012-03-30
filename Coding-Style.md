@@ -12,6 +12,16 @@ Evite ao máximo usar comandos específicos de um sistema operacional. Lembre-se
 
 Use os comandos padrão (sed, grep, find) que ela rodará em qualquer máquina. Porém atente que, mesmo nos comandos padrão, podem haver opções (geralmente GNU) que só funcionam no Linux mas não nos Unix. Seja conservador, usar a mais-nova-opção-bacanosa não é bom para a portabilidade.
 
+## bash1, bash2, bash3, bashN
+
+O objetivo é que sua função funcione no maior número de sistemas, sem alterações. Há servidores por aí rodando versões bem antigas do bash, então não use aquela funcionalidade modernosa recém-implementada do bash4.
+
+Programe de maneira conservadora para atingir o maior número de versões do bash. Não use novidades, fique no arroz com feijão, mesmo que isso signifique usar comandos e pipes adicionais.
+
+**A portabilidade é mais importante que elegância e performance**. Aliás, performance e bash não combinam, nem perca tempo querendo "economizar" pipes, processos, memória, etc.
+
+Para manter compatibilidade com o bash1, você não pode usar: arrays, `==`, `${!var}`, `${var/isso/aquilo}`, `${var:1:3}`, entre outros.
+
 ## Não use shift N
 
 Usar um valor numérico no shift não é portável. Então em vez disso:
