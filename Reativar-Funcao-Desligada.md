@@ -10,7 +10,7 @@ O primeiro passo é mover a função da pasta /master/off para a pasta [/master/
 
     git mv off/zzfoobar zz/zzfoobar
 
-**ATENÇÃO:** Use sempre o {{{git mv}}} e não o comando {{{mv}}} normal, para preservar o histórico de mudanças do arquivo.
+**ATENÇÃO:** Use sempre o `git mv` e não o comando `mv` normal, para preservar o histórico de mudanças do arquivo.
 
 ## 2. Apague a mensagem de desligamento
 
