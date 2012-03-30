@@ -14,7 +14,11 @@ faça isso:
 
 ## Sempre use aspas
 
-No shell, se uma variável não está protegida por "aspas", são tentadas algumas expansões para casar nomes de arquivo. Isso é geralmente não desejado nas funções e pode abrir brechas de segurança. Acostume-se a sempre usar aspas ao redor de todas as variáveis e textos, mesmo que pareça desnecessário.
+No shell, se uma variável não está protegida por "aspas", são tentadas algumas expansões para casar nomes de arquivo. Isso é geralmente não desejado nas funções e pode abrir brechas de segurança. Por exemplo, você faz uma função como a zzcarnaval que espera receber um ano, e o usuário informa `*.txt`.
+
+Ou ainda, hoje aquela variável recebe apenas uma palavra, então não é preciso colocar aspas nela. Mas e se amanhã você muda a função e ela começa a receber duas ou mais palavras? Vai quebrar se não tiver aspas.
+
+Acostume-se a sempre usar aspas ao redor de todas as variáveis e textos, mesmo que pareça desnecessário. Sua vida fica mais tranquila, e é mais seguro.
 
 - Na dúvida se precisa de aspas ou não, coloque aspas.
 - Ao redor de variáveis com conteúdo do usuário, coloque aspas: `foo="$1"`, `texto="$*"`
