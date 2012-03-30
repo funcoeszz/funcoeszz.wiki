@@ -2,7 +2,7 @@ Ainda não tenho um Coding Style pronto, então vou colocando aqui algumas dicas
 
 ## Alinhamento
 
-Sempre deixe o código bem alinhado, espaçado e comentado. Basta olhar as funções atuais e fazer igual. Assim você facilita o entendimento do seu código para os leitores. Maçarocas e oneliners não são bem-vindos.
+Sempre deixe o código bem alinhado, espaçado e comentado. Assim você facilita o entendimento do seu código para os leitores. Maçarocas e oneliners não são bem-vindos.
 
 - Use o Tab para alinhar blocos (indent).
 - Somente um comando por linha.
@@ -16,6 +16,14 @@ cat /etc/passwd |
     cut -d : -f 4 |
     sed 's/.*/O nome do root: &/'
 ```
+
+Na dúvida, basta olhar as funções já existentes e fazer igual. Alguns exemplos:
+
+- https://github.com/oreio/funcoeszz/tree/master/zz/zzcores
+- https://github.com/oreio/funcoeszz/tree/master/zz/zztabuada
+- https://github.com/oreio/funcoeszz/tree/master/zz/zzgravatar
+- https://github.com/oreio/funcoeszz/tree/master/zz/zzfeed
+
 
 ## Variáveis
 
