@@ -29,6 +29,10 @@ Evite ao máximo usar comandos específicos de um sistema operacional. Lembre-se
 
 Use os comandos padrão (sed, grep, find) que ela rodará em qualquer máquina. Porém atente que, mesmo nos comandos padrão, podem haver opções (geralmente GNU) que só funcionam no Linux mas não nos Unix. Seja conservador, usar a mais-nova-opção-bacanosa não é bom para a portabilidade.
 
+## Bash
+
+Sua função deve ser escrita para o shell Bash. Sem exceções.
+
 ## bash1, bash2, bash3, bashN
 
 O objetivo é que sua função funcione no maior número de sistemas, sem alterações. Há servidores por aí rodando versões bem antigas do bash, então não use aquela funcionalidade modernosa recém-implementada do bash4.
