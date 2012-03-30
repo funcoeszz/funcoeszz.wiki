@@ -38,10 +38,12 @@ Na dúvida, basta olhar as funções já existentes e fazer igual. Alguns exempl
 - Procure escolher um nome descritivo e curto para a função.
 - Se a função for de tradução ou pesquisa em dicionários, seu prefixo deve ser `zzdic`.
 - Prefira sempre nomes em português (sem acentos).
+- Veja os [nomes das funções atuais](https://github.com/oreio/funcoeszz/tree/master/zz) para se inspirar.
 
 ## Opções de linha de comando
 
 - Ao criar opções, siga o formato GNU, com opções curtas (`-a`, `-e`) e/ou longas (`--atualiza`).
+- As opções `-h` e `--help` já estão reservadas para o texto de ajuda.
 - Prefira sempre nomes em português (sem acentos).
 
 ## Interatividade zero
