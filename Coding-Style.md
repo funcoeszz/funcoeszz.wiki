@@ -66,6 +66,13 @@ A função precisa retornar duas datas? Coloque uma em cada linha. Simples assim
 
 Se a função precisa retornar os dados em colunas, digamos Data, Nome e URL, use o TAB como separador das colunas. Ele é o separador padrão dos comandos do sistema: cut, paste, sort, ...
 
+## Não complique — KISS
+
+- A função deve ser simples.
+- A função deve fazer uma única tarefa.
+- Inspire-se nos comandos do Unix: foco simples e definido.
+- Não tente abraçar o mundo numa única função.
+
 ## Não use comandos específicos da plataforma
 
 Evite ao máximo usar comandos específicos de um sistema operacional. Lembre-se que as funções rodam em Linux, Unix, Mac e até no Windows (via Cygwin).
