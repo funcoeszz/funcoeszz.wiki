@@ -97,14 +97,16 @@ else
 	cmd3
 	cmd4
 fi
+```
 
-
+```
 for i in 1 2 3 4 5
 do
 	cmd1 "$i"
 done
+```
 
-
+```
 while read foo
 do
 	cmd1 "$foo"
