@@ -137,3 +137,17 @@ O paste do BSD precisa do - no final para indicar que os dados serão lidos da S
     zzseq 5 | paste -s -d : -
 
 No Linux o hífen final não é necessário, mas no BSD, é.
+
+## Comentários dentro do sed
+
+Dentro de um script sed, somente os comentários de linha inteira são portáveis. O de meia linha, não.
+
+```
+sed '
+
+    # CERTO: Isso é um comentário portável
+    s/isso/aquilo/
+
+    s/aquilo/outro/  # ERRADO: comentário não-portável
+'
+```
