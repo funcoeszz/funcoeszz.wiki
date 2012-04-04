@@ -53,6 +53,67 @@ local c=3
 
 - SEMPRE use `$(...)` ao invés de \`...\` para abrir uma subshell, sem exceção.
 
+## Blocos de comandos
+
+A legibilidade é mais importante do que a concisão, SEMPRE.
+
+Evite uso dos operadores `&&` e `||` para simular if/then/else/fi. Esta prática, além de não ser "estilo shell", pode induzir a erros de lógica. Em vez disso:
+
+```
+[ "$bla" ] && {
+	cmd1
+	cmd2
+}
+```
+
+Faça assim:
+
+```
+if [ "$bla" ]
+then
+	cmd1
+	cmd2
+fi
+```
+
+E por falar nisso, usar o `[` como abreviação para o comando `test` também não é "estilo shell", isso é açúcar sintático para quem vem de outras linguagens. Acostume-se a usar sempre o comando `test` e suas opções `-n`, `-z`, `-gt`, etc.
+
+```
+if test -n "$bla"
+then
+	cmd1
+	cmd2
+fi
+```
+
+Acostume-se a sempre colocar cada palavra-chave dos comandos if/for/while em uma linha separada:
+
+```
+if foo
+then
+	cmd1
+	cmd2
+else
+	cmd3
+	cmd4
+fi
+
+
+for i in 1 2 3 4 5
+do
+	cmd1 "$i"
+done
+
+
+while read foo
+do
+	cmd1 "$foo"
+done < arquivo.txt
+```
+
+E claro, não custa repetir: sempre alinhe o conteúdo de cada bloco com um Tab.
+
+
 ## Opções de linha de comando
 
 - Ao criar opções, siga o formato GNU, com opções curtas (`-a`, `-e`) e/ou longas (`--atualiza`).
