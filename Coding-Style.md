@@ -116,3 +116,11 @@ Acostume-se a sempre usar aspas ao redor de todas as variáveis e textos, mesmo 
 - Ao redor de variáveis com conteúdo do usuário, coloque aspas: `foo="$1"`, `texto="$*"`
 - Ao fazer um echo, coloque aspas: `echo "Erro número $n"`
 - Se não tiver variáveis dentro, use aspas simples: `echo 'Erro número 123'`
+
+## Comando paste e STDIN
+
+O paste do BSD precisa do - no final para indicar que os dados serão lidos da STDIN:
+
+    zzseq 5 | paste -s -d : -
+
+No Linux o hífen final não é necessário, mas no BSD, é.
