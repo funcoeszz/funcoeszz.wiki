@@ -9,6 +9,7 @@ Sempre deixe o código bem alinhado, espaçado e comentado. Assim você facilita
 - Comente o que faz um trecho de código.
 - Comente linhas mais complicadas de entender.
 - Procure limitar as linhas a 78 colunas no máximo. (opcional)
+- Sempre use espaços ao redor dos operadores, como `>`, `<`, `&&` e `||`.
 - Lembre-se que você pode quebrar comandos após o pipe sem precisar escapar:
 ```
 cat /etc/passwd |
@@ -30,6 +31,12 @@ Na dúvida, basta olhar as funções já existentes e fazer igual. Alguns exempl
 - Use somente letras minúsculas no nome das variáveis.
 - Use somente variáveis locais. Sempre use o comando `local` no início da função, assim você não polui a shell do usuário com variáveis globais.
 - Prefira sempre nomes em português (sem acentos).
+- Variáveis locais com somente uma atribuição por linha
+```
+local a=1
+local b=2
+local c=3
+```
 
 ## Nome da função
 
@@ -39,6 +46,10 @@ Na dúvida, basta olhar as funções já existentes e fazer igual. Alguns exempl
 - Se a função for de tradução ou pesquisa em dicionários, seu prefixo deve ser `zzdic`.
 - Prefira sempre nomes em português (sem acentos).
 - Veja os [nomes das funções atuais](https://github.com/oreio/funcoeszz/tree/master/zz) para se inspirar.
+
+## Subshell
+
+- SEMPRE use `$(...)` ao invés de \`...\` para abrir uma subshell, sem exceção.
 
 ## Opções de linha de comando
 
