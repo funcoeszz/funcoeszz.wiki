@@ -32,11 +32,9 @@ Na dúvida, basta olhar as funções já existentes e fazer igual. Alguns exempl
 - Use somente variáveis locais. Sempre use o comando `local` no início da função, assim você não polui a shell do usuário com variáveis globais.
 - Prefira sempre nomes em português (sem acentos).
 - Variáveis locais com somente uma atribuição por linha
-```
-local a=1
-local b=2
-local c=3
-```
+    local a=1
+    local b=2
+    local c=3
 
 ## Nome da função
 
