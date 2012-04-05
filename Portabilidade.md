@@ -52,6 +52,7 @@ No Linux o hífen final não é necessário, mas no BSD, é.
 - Opção `-u` é uma extensão do GNU sed, não presente em outros seds.
 - Opção `-i` não está presente em todos os seds.
 - O metacaractere `\?` não funciona no BSD sed. Use `\{0,1\}`.
+- O metacaractere `\+` não funciona no BSD sed. Use `\{1,\}`.
 - O metacaractere `|` não funciona no BSD sed. Não use.
 - Dentro de um script sed, somente os comentários de linha inteira são portáveis. O de meia linha, não.
 
