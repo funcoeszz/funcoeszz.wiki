@@ -47,6 +47,27 @@ O paste do BSD precisa do - no final para indicar que os dados serão lidos da S
 No Linux o hífen final não é necessário, mas no BSD, é.
 
 
+## Comando grep
+
+Opção `-q` não é portável. Em vez disso, redirecione para /dev/null:
+
+```
+grep -q "foo" arquivo.txt              # ERRADO
+grep "foo" arquivo.txt > /dev/null     # CERTO
+```
+
+```
+if grep -q "foo" arquivo.txt           # ERRADO
+then
+	echo "encontrei"
+fi
+
+if grep "foo" arquivo.txt > /dev/null  # CERTO
+then
+	echo "encontrei"
+fi
+```
+
 ## Comando sed
 
 - Opção `-u` é uma extensão do GNU sed, não presente em outros seds.
