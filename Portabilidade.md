@@ -51,6 +51,7 @@ No Linux o hífen final não é necessário, mas no BSD, é.
 
 - Opção `-u` é uma extensão do GNU sed, não presente em outros seds.
 - Opção `-i` não está presente em todos os seds.
+- As opções `-r` (GNU) e `-E` (BSD) não são portáveis. Não use.
 - O metacaractere `\?` não funciona no BSD sed. Use `\{0,1\}`.
 - O metacaractere `\+` não funciona no BSD sed. Use `\{1,\}`.
 - O metacaractere `|` não funciona no BSD sed. Não use.
