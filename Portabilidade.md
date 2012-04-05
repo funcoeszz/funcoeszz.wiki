@@ -79,6 +79,10 @@ then
 fi
 ```
 
+## Comando awk
+
+O comando `switch` não é portável. Em seu lugar, use vários `if`.
+
 ## Comando sed
 
 - Opção `-u` é uma extensão do GNU sed, não presente em outros seds.
