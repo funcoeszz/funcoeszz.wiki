@@ -16,7 +16,7 @@ Na dúvida se uma opção é específica da versão GNU, leia as man pages de ou
 
 Há servidores por aí rodando versões bem antigas do bash, então não use aquela funcionalidade modernosa recém-implementada do bash4. Quanto menor a versão do bash que sua função funcionar, melhor.
 
-Para manter compatibilidade com o bash1, você não pode usar: arrays, `==`, `${!var}`, `${var/isso/aquilo}`, `${var:1:3}`, entre outros.
+Para manter compatibilidade com o bash1, você não pode usar: arrays, `==`, `${!var}`, `${var/isso/aquilo}`, `${var:1:3}`, `for(;;)`, entre outros.
 
 
 ## Não use comandos específicos da plataforma
