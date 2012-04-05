@@ -79,9 +79,21 @@ then
 fi
 ```
 
+
+## Comando fmt
+
+Evite usá-lo em textos coloridos (com caracteres de controle), pois no BSD ele remove o caractere `Esc`. Veja um exemplo:
+
+```
+$ zzecho -f azul foo | fmt
+[44mfoo[m
+```
+
+
 ## Comando awk
 
 O comando `switch` não é portável. Em seu lugar, use vários `if`.
+
 
 ## Comando sed
 
