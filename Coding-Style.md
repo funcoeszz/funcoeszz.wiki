@@ -1,5 +1,3 @@
-Ainda não tenho um Coding Style pronto, então vou colocando aqui algumas dicas que eu lembrar até que forme-se um guia legal.
-
 ## Alinhamento
 
 Sempre deixe o código bem alinhado, espaçado e comentado. Assim você facilita o entendimento do seu código para os leitores. Maçarocas e oneliners não são bem-vindos.
@@ -40,6 +38,7 @@ local b=2
 local c=3
 ```
 
+
 ## Nome da função
 
 - O nome da função será sempre `zz[a-z0-9]+`.
@@ -49,9 +48,11 @@ local c=3
 - Prefira sempre nomes em português (sem acentos).
 - Veja os [nomes das funções atuais](https://github.com/oreio/funcoeszz/tree/master/zz) para se inspirar.
 
+
 ## Subshell
 
 - SEMPRE use `$(...)` ao invés de \`...\` para abrir uma subshell, sem exceção.
+
 
 ## Blocos de comandos
 
@@ -122,11 +123,13 @@ E claro, não custa repetir: sempre alinhe o conteúdo de cada bloco com um Tab.
 - As opções `-h` e `--help` já estão reservadas para o texto de ajuda.
 - Prefira sempre nomes em português (sem acentos).
 
+
 ## Interatividade zero
 
 Não faça funções interativas. Todas as Funções ZZ devem funcionar sem necessitar de intervenção do usuário durante a execução.
 
 Digitou o comando, obtém a resposta. E é isso.
+
 
 ## Resultado via STDOUT, claro, sucinto e organizado
 
@@ -142,43 +145,11 @@ A função precisa retornar duas datas? Coloque uma em cada linha. Simples assim
 
 Se a função precisa retornar os dados em colunas, digamos Data, Nome e URL, use o TAB como separador das colunas. Ele é o separador padrão dos comandos do sistema: cut, paste, sort, ...
 
-## Não complique — KISS
-
-- A função deve ser simples.
-- A função deve fazer uma única tarefa.
-- Inspire-se nos comandos do Unix: foco simples e definido.
-- Não tente abraçar o mundo numa única função.
-
-## Não use comandos específicos da plataforma
-
-Evite ao máximo usar comandos específicos de um sistema operacional. Lembre-se que as funções rodam em Linux, Unix, Mac e até no Windows (via Cygwin).
-
-Use os comandos padrão (sed, grep, find) que ela rodará em qualquer máquina. Porém atente que, mesmo nos comandos padrão, podem haver opções (geralmente GNU) que só funcionam no Linux mas não nos Unix. Seja conservador, usar a mais-nova-opção-bacanosa não é bom para a portabilidade.
 
 ## Bash
 
 Sua função deve ser escrita para o shell Bash. Sem exceções.
 
-## bash1, bash2, bash3, bashN
-
-O objetivo é que sua função funcione no maior número de sistemas, sem alterações. Há servidores por aí rodando versões bem antigas do bash, então não use aquela funcionalidade modernosa recém-implementada do bash4.
-
-Programe de maneira conservadora para atingir o maior número de versões do bash. Não use novidades, fique no arroz com feijão, mesmo que isso signifique usar comandos e pipes adicionais.
-
-**A portabilidade é mais importante que elegância e performance**. Aliás, performance e bash não combinam, nem perca tempo querendo "economizar" pipes, processos, memória, etc.
-
-Para manter compatibilidade com o bash1, você não pode usar: arrays, `==`, `${!var}`, `${var/isso/aquilo}`, `${var:1:3}`, entre outros.
-
-## Não use shift N
-
-Usar um valor numérico no shift não é portável. Então em vez disso:
-
-    shift 2
-
-faça isso:
-
-    shift
-    shift
 
 ## Sempre use aspas
 
@@ -193,28 +164,10 @@ Acostume-se a sempre usar aspas ao redor de todas as variáveis e textos, mesmo 
 - Ao fazer um echo, coloque aspas: `echo "Erro número $n"`
 - Se não tiver variáveis dentro, use aspas simples: `echo 'Erro número 123'`
 
-## Comando paste e STDIN
 
-O paste do BSD precisa do - no final para indicar que os dados serão lidos da STDIN:
+## Não complique — KISS
 
-    zzseq 5 | paste -s -d : -
-
-No Linux o hífen final não é necessário, mas no BSD, é.
-
-## Comando sed — Portabilidade
-
-- Opção `-u` é uma extensão do GNU sed, não presente em outros seds.
-- Opção `-i` é uma extensão do GNU sed, não presente em outros seds.
-- O metacaractere `\?` não funciona no BSD sed. Use `\{0,1\}`.
-- O metacaractere `|` não funciona no BSD sed. Não use.
-- Dentro de um script sed, somente os comentários de linha inteira são portáveis. O de meia linha, não.
-
-```
-sed '
-
-    # CERTO: Isso é um comentário portável
-    s/isso/aquilo/
-
-    s/aquilo/outro/  # ERRADO: comentário não-portável
-'
-```
+- A função deve ser simples.
+- A função deve fazer uma única tarefa.
+- Inspire-se nos comandos do Unix: foco simples e definido.
+- Não tente abraçar o mundo numa única função.
