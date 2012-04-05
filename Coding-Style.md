@@ -171,3 +171,8 @@ Acostume-se a sempre usar aspas ao redor de todas as variáveis e textos, mesmo 
 - A função deve fazer uma única tarefa.
 - Inspire-se nos comandos do Unix: foco simples e definido.
 - Não tente abraçar o mundo numa única função.
+
+
+## Muito importante ler também:
+
+- [Dicas sobre portabilidade](https://github.com/oreio/funcoeszz/wiki/Portabilidade)
