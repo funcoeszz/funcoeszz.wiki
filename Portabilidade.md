@@ -47,9 +47,20 @@ O paste do BSD precisa do - no final para indicar que os dados serão lidos da S
 No Linux o hífen final não é necessário, mas no BSD, é.
 
 
+## Comando echo
+
+A opção `-e` não é portável. Se precisar mostrar caracteres especiais, use o comando `printf`.
+
+```
+echo -e '\tfoo\n\n'   # ERRADO
+
+printf '\tfoo\n\n'    # CERTO
+```
+
+
 ## Comando grep
 
-Opção `-q` não é portável. Em vez disso, redirecione para /dev/null:
+A opção `-q` não é portável. Em vez disso, redirecione para /dev/null:
 
 ```
 grep -q "foo" arquivo.txt              # ERRADO
