@@ -1,0 +1,66 @@
+De que adianta se empenhar em fazer uma função se ela funciona somente em sua máquina?
+
+Tenha sempre em mente que há uma diversidade de sistemas e configurações, e quanto mais você **programar de maneira conservadora**, maiores as chances da sua função funcionar em vários sistemas: Linux, BSD, AIX, Mac OS X, Cygwin e tantos outros sabores de Unix.
+
+Não use novidades, não use comandos ou opções recém-criados. Fique no arroz com feijão, mesmo que isso signifique usar comandos e pipes adicionais. **A portabilidade é mais importante que elegância e performance**. Aliás, performance e bash não combinam, nem perca tempo querendo "economizar" pipes, processos, memória, etc.
+
+
+## Evite as opções GNU
+
+Um erro comum é usar opções específicas da versão GNU nos comandos sed, grep, awk, find e amigos. Elas facilitam a sua vida, mas tornarão sua função incompatível com outros Unixes. Evite-as a todo custo.
+
+Na dúvida se uma opção é específica da versão GNU, leia as man pages de outros Unixes. Por exemplo, procure na internet por `bsd man sed`.
+
+
+## bash1, bash2, bash3, bashN
+
+Há servidores por aí rodando versões bem antigas do bash, então não use aquela funcionalidade modernosa recém-implementada do bash4. Quanto menor a versão do bash que sua função funcionar, melhor.
+
+Para manter compatibilidade com o bash1, você não pode usar: arrays, `==`, `${!var}`, `${var/isso/aquilo}`, `${var:1:3}`, entre outros.
+
+
+## Não use comandos específicos da plataforma
+
+Evite ao máximo usar comandos específicos de um sistema operacional. Lembre-se que as funções rodam em Linux, Unix, Mac e até no Windows (via Cygwin).
+
+Use os comandos padrão (sed, grep, find) que ela rodará em qualquer máquina. Porém atente que, mesmo nos comandos padrão, podem haver opções (geralmente GNU) que só funcionam no Linux mas não nos Unix. Seja conservador, usar a mais-nova-opção-bacanosa não é bom para a portabilidade.
+
+
+## Não use shift N
+
+Usar um valor numérico no shift não é portável. Então em vez disso:
+
+    shift 2
+
+faça isso:
+
+    shift
+    shift
+
+
+## Comando paste e STDIN
+
+O paste do BSD precisa do - no final para indicar que os dados serão lidos da STDIN:
+
+    zzseq 5 | paste -s -d : -
+
+No Linux o hífen final não é necessário, mas no BSD, é.
+
+
+## Comando sed
+
+- Opção `-u` é uma extensão do GNU sed, não presente em outros seds.
+- Opção `-i` não está presente em todos os seds.
+- O metacaractere `\?` não funciona no BSD sed. Use `\{0,1\}`.
+- O metacaractere `|` não funciona no BSD sed. Não use.
+- Dentro de um script sed, somente os comentários de linha inteira são portáveis. O de meia linha, não.
+
+```
+sed '
+
+    # CERTO: Isso é um comentário portável
+    s/isso/aquilo/
+
+    s/aquilo/outro/  # ERRADO: comentário não-portável
+'
+```
