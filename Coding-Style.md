@@ -19,10 +19,10 @@ cat /etc/passwd |
 
 Na dúvida, basta olhar as funções já existentes e fazer igual. Alguns exemplos:
 
-- [https://github.com/oreio/funcoeszz/tree/master/zz/zzcores](https://github.com/oreio/funcoeszz/tree/master/zz/zzcores)
-- [https://github.com/oreio/funcoeszz/tree/master/zz/zztabuada](https://github.com/oreio/funcoeszz/tree/master/zz/zztabuada)
-- [https://github.com/oreio/funcoeszz/tree/master/zz/zzgravatar](https://github.com/oreio/funcoeszz/tree/master/zz/zzgravatar)
-- [https://github.com/oreio/funcoeszz/tree/master/zz/zzfeed](https://github.com/oreio/funcoeszz/tree/master/zz/zzfeed)
+- [https://github.com/aureliojargas/funcoeszz/tree/master/zz/zzcores](https://github.com/aureliojargas/funcoeszz/tree/master/zz/zzcores)
+- [https://github.com/aureliojargas/funcoeszz/tree/master/zz/zztabuada](https://github.com/aureliojargas/funcoeszz/tree/master/zz/zztabuada)
+- [https://github.com/aureliojargas/funcoeszz/tree/master/zz/zzgravatar](https://github.com/aureliojargas/funcoeszz/tree/master/zz/zzgravatar)
+- [https://github.com/aureliojargas/funcoeszz/tree/master/zz/zzfeed](https://github.com/aureliojargas/funcoeszz/tree/master/zz/zzfeed)
 
 
 ## Variáveis
@@ -46,7 +46,7 @@ local c=3
 - Procure escolher um nome descritivo e curto para a função.
 - Se a função for de tradução ou pesquisa em dicionários, seu prefixo deve ser `zzdic`.
 - Prefira sempre nomes em português (sem acentos).
-- Veja os [nomes das funções atuais](https://github.com/oreio/funcoeszz/tree/master/zz) para se inspirar.
+- Veja os [nomes das funções atuais](https://github.com/aureliojargas/funcoeszz/tree/master/zz) para se inspirar.
 
 
 ## Subshell
@@ -175,4 +175,4 @@ Acostume-se a sempre usar aspas ao redor de todas as variáveis e textos, mesmo 
 
 ## Muito importante ler também:
 
-- [Dicas sobre portabilidade](https://github.com/oreio/funcoeszz/wiki/Portabilidade)
+- [Dicas sobre portabilidade](https://github.com/aureliojargas/funcoeszz/wiki/Portabilidade)
