@@ -1,7 +1,7 @@
 Como reativar uma função desligada (pasta off)
 ==============================================
 
-Algumas funções param de funcionar com o tempo, geralmente porque o site original mudou. Se ninguém encontra um site novo, ou algum outro problema impede que a função funcione, ela é desativada e colocada na pasta [/master/off](https://github.com/oreio/funcoeszz/tree/master/off).
+Algumas funções param de funcionar com o tempo, geralmente porque o site original mudou. Se ninguém encontra um site novo, ou algum outro problema impede que a função funcione, ela é desativada e colocada na pasta [/master/off](https://github.com/aureliojargas/funcoeszz/tree/master/off).
 
 Se você quer reativar alguma função que hoje está desativada, faça assim:
 
@@ -9,7 +9,7 @@ Se você quer reativar alguma função que hoje está desativada, faça assim:
 1) Mova a função para a pasta zz
 --------------------------------
 
-O primeiro passo é mover a função da pasta /master/off para a pasta [/master/zz](https://github.com/oreio/funcoeszz/tree/master/zz), que guarda as funções ativas.
+O primeiro passo é mover a função da pasta /master/off para a pasta [/master/zz](https://github.com/aureliojargas/funcoeszz/tree/master/zz), que guarda as funções ativas.
 
     git mv off/zzfoobar zz/zzfoobar
 
