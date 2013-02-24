@@ -52,7 +52,7 @@ No Linux o hífen final não é necessário, mas no BSD, é.
 
 As opções `-n` e `-e` não são portáveis. Use o comando `printf` quando precisar delas.
 
-```
+```shell
 echo -n 'foo'         # ERRADO
 printf 'foo'          # CERTO
 
@@ -65,12 +65,12 @@ printf '\tfoo\nbar\n'    # CERTO
 
 A opção `-q` não é portável. Em vez disso, redirecione para /dev/null:
 
-```
+```shell
 grep -q "foo" arquivo.txt              # ERRADO
 grep "foo" arquivo.txt > /dev/null     # CERTO
 ```
 
-```
+```shell
 if grep -q "foo" arquivo.txt           # ERRADO
 then
 	echo "encontrei"
@@ -110,7 +110,7 @@ O comando `switch` não é portável. Em seu lugar, use vários `if`.
 - Não use `\n` para casar múltiplas linhas. Ele só é portável se antes você usou os comandos N ou G para criar múltiplas linhas dentro do PATTERN SPACE (raro).
 - Não use `\n` na segunda parte do `s///` para inserir uma quebra de linha. Use uma quebra de linha literal, ou o comando G.
 
-```
+```shell
 sed '
     # Pra colocar ============ embaixo da linha "título"
 
@@ -132,7 +132,7 @@ sed '
 
 - Dentro de um script sed, somente os comentários de linha inteira são portáveis. O de meia linha, não.
 
-```
+```shell
 sed '
 
     # CERTO: Isso é um comentário portável
