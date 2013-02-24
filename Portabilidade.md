@@ -97,12 +97,36 @@ O comando `switch` não é portável. Em seu lugar, use vários `if`.
 
 ## Comando sed
 
-- Opção `-u` é uma extensão do GNU sed, não presente em outros seds.
-- Opção `-i` não está presente em todos os seds.
+- Opção `-u` é uma extensão do GNU sed, não presente em outros seds. Não use.
+- Opção `-i` não está presente em todos os seds. Não use.
 - As opções `-r` (GNU) e `-E` (BSD) não são portáveis. Não use.
 - O metacaractere `\?` não funciona no BSD sed. Use `\{0,1\}`.
 - O metacaractere `\+` não funciona no BSD sed. Use `\{1,\}`.
-- O metacaractere `|` não funciona no BSD sed. Não use.
+- O metacaractere `\|` não funciona no BSD sed. Não use.
+- Não use `\t`, insira um Tab literal.
+- Não use `\n` para casar múltiplas linhas. Ele só é portável se antes você usou os comandos N ou G para criar múltiplas linhas dentro do PATTERN SPACE (raro).
+- Não use `\n` na segunda parte do `s///` para inserir uma quebra de linha. Use uma quebra de linha literal, ou o comando G.
+
+```
+sed '
+    # Pra colocar ============ embaixo da linha "título"
+
+    # Usando \n, não é portável
+    /título/ s/$/\n===============/
+
+    # Usando quebra de linha literal, está OK
+    /título/ s/$/\
+===============/
+
+    # Usando o comando i, está OK
+    /título/ i\
+===============
+
+    # Usando o comando G, está OK
+    /título/ G
+'
+```
+
 - Dentro de um script sed, somente os comentários de linha inteira são portáveis. O de meia linha, não.
 
 ```
