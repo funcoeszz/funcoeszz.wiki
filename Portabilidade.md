@@ -16,8 +16,9 @@ Na dúvida se uma opção é específica da versão GNU, leia as man pages de ou
 
 Há servidores por aí rodando versões bem antigas do bash, então não use aquela funcionalidade modernosa recém-implementada do bash4. Quanto menor a versão do bash que sua função funcionar, melhor.
 
-Para manter compatibilidade com o bash1, você não pode usar: arrays, `==`, `${!var}`, `${var/isso/aquilo}`, `${var:1:3}`, `for(;;)`, entre outros.
+Para manter compatibilidade com o bash1, você não pode usar: arrays, `==`, `i++`, `[[ … ]]`, `${!var}`, `${var/isso/aquilo}`, `${var:1:3}`, `for(;;)`, `echo $'…'`, `comando < <(comando)`, entre outros.
 
+Veja aqui uma lista completa de construções a se evitar: http://mywiki.wooledge.org/Bashism
 
 ## Não use comandos específicos da plataforma
 
@@ -49,12 +50,14 @@ No Linux o hífen final não é necessário, mas no BSD, é.
 
 ## Comando echo
 
-A opção `-e` não é portável. Se precisar mostrar caracteres especiais, use o comando `printf`.
+As opções `-n` e `-e` não são portáveis. Use o comando `printf` quando precisar delas.
 
 ```
-echo -e '\tfoo\n\n'   # ERRADO
+echo -n 'foo'         # ERRADO
+printf 'foo'          # CERTO
 
-printf '\tfoo\n\n'    # CERTO
+echo -e '\tfoo\nbar'     # ERRADO
+printf '\tfoo\nbar\n'    # CERTO
 ```
 
 
