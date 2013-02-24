@@ -10,7 +10,7 @@ Sempre deixe o código bem alinhado, espaçado e comentado. Assim você facilita
 - Sempre use espaços ao redor dos operadores, como `>`, `<`, `&&` e `||`.
 - Lembre-se que você pode quebrar comandos após o pipe sem precisar escapar:
 
-```
+```shell
 cat /etc/passwd |
     grep '^root' |
     cut -d : -f 4 |
@@ -32,7 +32,7 @@ Na dúvida, basta olhar as funções já existentes e fazer igual. Alguns exempl
 - Prefira sempre nomes em português (sem acentos).
 - Variáveis locais com atribuição, use somente uma por linha
 
-```
+```shell
 local a=1
 local b=2
 local c=3
@@ -60,7 +60,7 @@ A legibilidade é mais importante do que a concisão, SEMPRE.
 
 Evite uso dos operadores `&&` e `||` para simular if/then/else/fi. Esta prática, além de não ser "estilo shell", pode induzir a erros de lógica. Em vez disso:
 
-```
+```shell
 [ "$bla" ] && {
 	cmd1
 	cmd2
@@ -69,7 +69,7 @@ Evite uso dos operadores `&&` e `||` para simular if/then/else/fi. Esta prática
 
 Faça assim:
 
-```
+```shell
 if [ "$bla" ]
 then
 	cmd1
@@ -79,7 +79,7 @@ fi
 
 E por falar nisso, usar o `[` como abreviação para o comando `test` também não é "estilo shell", isso é açúcar sintático para quem vem de outras linguagens. Acostume-se a usar sempre o comando `test` e suas opções `-n`, `-z`, `-gt`, etc.
 
-```
+```shell
 if test -n "$bla"
 then
 	cmd1
@@ -89,7 +89,7 @@ fi
 
 Acostume-se a sempre colocar cada palavra-chave dos comandos if/for/while em uma linha separada:
 
-```
+```shell
 if foo
 then
 	cmd1
@@ -98,16 +98,14 @@ else
 	cmd3
 	cmd4
 fi
-```
 
-```
+
 for i in 1 2 3 4 5
 do
 	cmd1 "$i"
 done
-```
 
-```
+
 while read foo
 do
 	cmd1 "$foo"
