@@ -36,3 +36,11 @@ Já entendeu como os testes funcionam? Ótimo, então agora basta criar um novo.
 Procure nos testes já existentes alguma função que seja parecida com a sua, para poder copiar e não fazer tudo do zero.
 
 Em caso de dúvida, pergunte lá no [grupo zztabtab](http://funcoeszz.net/forum.html) ou para o [@oreio](http://twitter.com/oreio).
+
+
+Script independente para testes
+-------------------------------
+
+Você também pode simplesmente criar um script independente (sem integração com o testador) para testar a função. Basta que o script não retorne nada quando a função estiver 100% ok e mostre as mensagens de erro quando encontrar problemas.
+
+O ideal seria integrar ao testador, mas é melhor **algum** teste, mesmo que não integrado, do que **nenhum** teste.
