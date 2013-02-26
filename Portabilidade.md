@@ -105,11 +105,17 @@ printf "$texto_do_usuario"       # não recomendado, pode ter escapes ou %
 
 ## Comando grep
 
-A opção `-q` não é portável. Em vez disso, redirecione para /dev/null:
+As opções `-q` e `-s` não são portáveis. Em vez disso, redirecione para /dev/null:
 
 ```shell
-grep -q "foo" arquivo.txt              # ERRADO
-grep "foo" arquivo.txt > /dev/null     # CERTO
+grep -q "foo" arquivo.txt                  # ERRADO
+grep "foo" arquivo.txt > /dev/null         # CERTO
+
+grep -s "foo" arquivo.txt                  # ERRADO
+grep "foo" arquivo.txt 2> /dev/null        # CERTO
+
+grep -qs "foo" arquivo.txt                 # ERRADO
+grep "foo" arquivo.txt > /dev/null 2>&1    # CERTO
 ```
 
 ```shell
