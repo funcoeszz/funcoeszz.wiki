@@ -54,18 +54,45 @@ O paste do BSD precisa do - no final para indicar que os dados serão lidos da S
 No Linux o hífen final não é necessário, mas no BSD, é.
 
 
-## Comando echo -e
+## Comando echo
 
-A opção `-e` não é portável. Use o comando `printf` em seu lugar. Mas leia todo este tópico para entender que a mudança deve ser feita com critério.
+As opções `-e` e `-n` não são portáveis. Prefira o comando `printf` em seu lugar.
+
+Mas primeiro você precisa entender uma diferença crucial entre os dois comandos: a quebra de linha no final. O `echo` normal sempre quebra a linha no final, a não ser que use a opção `-n`. Já o `printf` nunca quebra a linha, você deve informar o `\n` no final do primeiro argumento se quiser a quebra.
 
 ```shell
-echo -e '\tfoo\nbar'     # não portável
-printf '\tfoo\nbar\n'    # RECOMENDADO (com ressalvas)
+# Com quebra de linha
+echo 'foo'
+printf 'foo\n'
+
+# Sem quebra de linha
+echo -n 'foo'
+printf 'foo'
 ```
 
-Note que o printf nunca quebra a linha no final, igual o echo. Então sempre é necessário dizer isso explicitamente, com o `\n` no final.
+Entendida esta diferença sobre a quebra de linha, estes são os comando equivalentes:
 
-Os escapes reconhecidos por ambos são basicamente os mesmos (`\t`, `\n`, etc.), porém o printf reconhece escapes no formato `%char`, exemplos: `%s`, `%d`, `%x`, `%%`… Isso pode ser um problema caso o `%` faça parte do texto original do echo:
+```shell
+echo -n 'foo bar'           # ERRADO
+printf %s 'foo bar'         # CERTO
+
+echo -e 'foo\tbar'          # ERRADO
+printf '%b\n' 'foo\tbar'    # CERTO
+
+echo -n -e 'foo\tbar'       # ERRADO
+printf %b 'foo\tbar'        # CERTO
+```
+
+Note que usa-se `%s` quando é `echo -n`, pois ele não faz nenhum tipo de expansão. Já quando é pra substituir o `echo -e`, usa-se o `%b` que expande os backslashes: `\t`, `\n`, e amigos.
+
+```
+Para memorizar:
+
+    %s    string normal
+    %b    string com backslashes
+```
+
+Muito cuidado ao usar o printf diretamente, sem `%s` nem `%b`. Tenha em mente que desta forma ele sempre vai expandir os backslashes e também os escapes no formato `%char` (`%s`, `%d`, `%x`, `%%`, …). E se o texto em questão tiver o caractere %, vai dar problema.
 
 ```
 $ echo -e '%%%%'
@@ -77,35 +104,7 @@ $ printf '10%'
 10
 ```
 
-Então não troque echo por printf cegamente.
-
-Principalmente se o texto a ser mostrado está dentro de uma variável que pode conter qualquer coisa. Se você não pode assegurar-se que um `%` não vai aparecer no texto, então continue com o `echo -e`. Caso contrário, prefira sempre o printf.
-
-Exemplos seguros de uso do printf, é quando todo o texto é fixo (sem variáveis), ou caso o conteúdo da variável seja conhecido:
-
-```shell
-printf '-'                                   # OK
-printf 'Carregando...'                       # OK
-printf "O número $n é maior que 10.\n"       # OK
-printf "São $hh horas e $mm minutos.\n"      # OK
-printf "$texto_do_usuario"                   # NÃO — pode ter escapes ou %
-```
-
-## Comando echo -n
-
-A opção `-n` não é portável. Porém simplesmente trocá-la por `printf` pode trazer resultados indesejados. Analise caso a caso se a troca é segura.
-
-```shell
-echo -n 'foo'         # não portável
-printf 'foo'          # RECOMENDADO (com ressalvas)
-```
-
-Leia o tópico anterior sobre o `echo -e` para entender que o printf sempre expande escapes como `\n`, `\t`, `%s`, `%%`, entre vários outros. O `echo -n` não faz isso, então se você só trocar um por outro, irá obter resultados diferentes caso o texto a ser mostrado tenha um desses escapes, ou mesmo um simples %.
-
-```shell
-echo -n "$texto_do_usuario"      # mais seguro
-printf "$texto_do_usuario"       # não recomendado, pode ter escapes ou %
-```
+Então evite o printf puro, sem `%s` ou `%b`. Caso o faça, assegure-se que a string é segura, sem escapes nem %.
 
 
 ## Comando grep
