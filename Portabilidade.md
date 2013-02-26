@@ -18,7 +18,12 @@ Há servidores por aí rodando versões bem antigas do bash, então não use aqu
 
 Para manter compatibilidade com o bash1, você não pode usar: arrays, `==`, `i++`, `[[`, `${!var}`, `${var/isso/aquilo}`, `${var:1:3}`, `for(;;)`, `echo $'…'`, `comando < <(comando)`, entre outros.
 
-Veja aqui uma lista completa de construções a se evitar: http://mywiki.wooledge.org/Bashism
+Outra vantagem é que quanto mais conservador seu script, mais chances de ele funcionar em outros shells sem alteração. O Ubuntu por exemplo, instituiu o `dash` como shell padrão a partir da versão 8.04 LTS. Sua função funcionará tanto no bash quanto no dash se você evitar as funcionalidades mais modernas.
+
+Veja aqui alguns exemplos do que evitar, para que sua função seja mais portável:
+
+* https://wiki.ubuntu.com/DashAsBinSh
+* http://mywiki.wooledge.org/Bashism
 
 
 ## Não use comandos específicos da plataforma
