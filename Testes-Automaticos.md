@@ -1,18 +1,18 @@
 A suíte de testes das Funções ZZ
 ================================
 
-Dentro da [pasta 'testador'](https://github.com/aureliojargas/funcoeszz/tree/master/testador/) encontra-se a suíte de testes, que faz uma bateria de testes em várias funções para conferir se elas estão funcionando como deveriam.
+Dentro da [pasta 'testador'](../tree/master/testador/) encontra-se a suíte de testes, que faz uma bateria de testes em várias funções para conferir se elas estão funcionando como deveriam.
 
 
 Como rodar os testes
 --------------------
 
-No arquivo [testador/LEIAME](https://github.com/aureliojargas/funcoeszz/tree/master/testador/LEIAME) há instruções de como executar os testes. Em resumo, basta chamar o script `run` e observar o resultado. Se houver algum erro, ele será mostrado.
+No arquivo [testador/LEIAME](../tree/master/testador/LEIAME) há instruções de como executar os testes. Em resumo, basta chamar o script `run` e observar o resultado. Se houver algum erro, ele será mostrado.
 
     testador/run
     testador/internet/run
 
-Em caso de erro, [cadastre um ticket](https://github.com/aureliojargas/funcoeszz/issues) avisando do problema.
+Em caso de erro, [cadastre um ticket](../issues) avisando do problema.
 
 
 Como funcionam os testes
@@ -20,8 +20,8 @@ Como funcionam os testes
 
 Leia o cabeçalho dos seguintes arquivos para saber mais sobre os testes e seus arquivos:
 
-- [testador/run](https://github.com/aureliojargas/funcoeszz/tree/master/testador/run): testes em funções que não usam internet
-- [testador/internet/run](https://github.com/aureliojargas/funcoeszz/tree/master/testador/internet/run): testes em funções que usam a internet
+- [testador/run](../tree/master/testador/run): testes em funções que não usam internet
+- [testador/internet/run](../tree/master/testador/internet/run): testes em funções que usam a internet
 
 
 Como adicionar um teste novo
