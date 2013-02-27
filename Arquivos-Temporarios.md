@@ -1,3 +1,4 @@
+
 Use a variável especial `$ZZTMP` se precisar criar arquivos temporários durante a execução de sua função, ou para fazer cache de dados obtidos da internet.
 
 Geralmente, o valor de `$ZZTMP` é `/tmp/zz`. Atenção, isso não é uma pasta, mas sim um prefixo. Você precisa completar este nome dentro de sua função.
@@ -39,7 +40,32 @@ local tmp3="$ZZTMP.madruga.$$.3"
 
 E lembre-se de no final sempre apagá-los: `rm "$tmp1" "$tmp2" "$tmp3"`
 
-Veja um exemplo completo de uso da `$ZZTMP` na [zztrocapalavra](../tree/master/zz/zztrocapalavra.sh).
+
+Exemplos de uso da $ZZTMP
+-------------------------
+
+```
+$ grep ZZTMP zz/* | grep tmp
+zz/zzdiffpalavra.sh:   local tmp1="$ZZTMP.diffpalavra.$$.1"
+zz/zzdiffpalavra.sh:   local tmp2="$ZZTMP.diffpalavra.$$.2"
+zz/zzdos2unix.sh:      local tmp="$ZZTMP.dos2unix.$$"
+zz/zzfeed.sh:          local tmp="$ZZTMP.feed.$$"
+zz/zzlembrete.sh:      local tmp="$ZZTMP.lembrete.$$"
+zz/zztrocaarquivos.sh: local tmp="$ZZTMP.trocaarquivos.$$"
+zz/zztrocapalavra.sh:  local tmp="$ZZTMP.trocapalavra.$$"
+zz/zzunix2dos.sh:      local tmp="$ZZTMP.unix2dos.$$"
+```
+
+Links:
+
+* [zzdiffpalavra](../blob/master/zz/zzdiffpalavra.sh)
+* [zzdos2unix](../blob/master/zz/zzdos2unix.sh)
+* [zzfeed](../blob/master/zz/zzfeed.sh)
+* [zzlembrete](../blob/master/zz/zzlembrete.sh)
+* [zztrocaarquivos](../blob/master/zz/zztrocaarquivos.sh)
+* [zztrocapalavra](../blob/master/zz/zztrocapalavra.sh)
+* [zzunix2dos](../blob/master/zz/zzunix2dos.sh)
+
 
 Sempre use aspas
 ----------------
@@ -51,7 +77,7 @@ Sempre use aspas ao redor da variável que guarda o arquivo temporário (`$tmp` 
 Nem sempre no /tmp
 ------------------
 
-Veja como é definida a `$ZZTMP`, dentro do arquivo principal [funcoeszz](../tree/master/funcoeszz):
+Veja como é definida a `$ZZTMP`, dentro do arquivo principal [funcoeszz](../blob/master/funcoeszz):
 
 ```
 ZZTMPDIR_DFT="${TMPDIR:-/tmp}"
