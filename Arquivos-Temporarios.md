@@ -1,5 +1,4 @@
-
-Use a variável especial `$ZZTMP` se precisar criar arquivos temporários durante a execução de sua função, ou para fazer cache de dados obtidos da internet.
+Use a variável especial `$ZZTMP` se precisar criar arquivos temporários durante a execução de sua função, ou para fazer [cache de dados obtidos da internet](Arquivos-de-Cache).
 
 Geralmente, o valor de `$ZZTMP` é `/tmp/zz`. Atenção, isso não é uma pasta, mas sim um prefixo. Você precisa completar este nome dentro de sua função.
 
@@ -112,4 +111,4 @@ $ ls -1 $ZZTMP.*
 /var/folders/d9/d26bsz2j3vl7078wc20lxw_r0000gn/T/zz.on
 ```
 
-Os arquivos sem o PID no final são arquivos de cache, que guardam dados da internet para não precisar buscá-los toda hora.
+Os arquivos sem o PID no final são [arquivos de cache](Arquivos-de-Cache), que guardam dados da internet para não precisar buscá-los toda hora.
