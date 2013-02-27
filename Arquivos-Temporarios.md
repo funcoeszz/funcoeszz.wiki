@@ -1,4 +1,4 @@
-Use a variável especial `$ZZTMP` se precisar criar arquivos temporários durante a execução de sua função, ou para fazer [cache de dados obtidos da internet](Arquivos-de-Cache).
+Use a variável especial `$ZZTMP` se precisar criar arquivos temporários durante a execução de sua função.
 
 Geralmente, o valor de `$ZZTMP` é `/tmp/zz`. Atenção, isso não é uma pasta, mas sim um prefixo. Você precisa completar este nome dentro de sua função.
 
