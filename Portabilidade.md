@@ -173,8 +173,8 @@ sed '
     /título/ s/$/\
 ===============/
 
-    # Usando o comando i, está OK
-    /título/ i\
+    # Usando o comando a, está OK
+    /título/ a \
 ===============
 
     # Usando o comando G, está OK
