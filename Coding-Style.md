@@ -143,6 +143,28 @@ A função precisa retornar duas datas? Coloque uma em cada linha. Simples assim
 
 Se a função precisa retornar os dados em colunas, digamos Data, Nome e URL, use o TAB como separador das colunas, sempre que possível. Ele é o separador padrão dos comandos do sistema: cut, paste, sort, ...
 
+Se não há resultados, simplesmente não retorne nada. Nunca mostre na tela mensagens como "resultado não encontrado".
+
+```bash
+### Não, não, não.
+
+resultado=$($ZZWWWDUMP http://www...)
+
+if test -n "$resultado"
+then
+	echo $resultado;
+else
+	echo "Palavra não encontrada"
+fi
+
+#---------------------------------------
+
+### Faça simplesmente assim:
+
+$ZZWWWDUMP http://www...
+```
+
+
 
 ## Bash
 
