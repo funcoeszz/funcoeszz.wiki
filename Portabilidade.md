@@ -177,7 +177,7 @@ sed '
     /título/ a \
 ===============
 
-    # Usando o comando G, está OK
+    # Usando o comando G para inserir uma linha em branco, está OK
     /título/ G
 '
 ```
