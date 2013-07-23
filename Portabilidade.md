@@ -37,19 +37,25 @@ Use os comandos padrão (sed, grep, find) que ela rodará em qualquer máquina. 
 
 Usar um valor numérico no shift não é portável. Então em vez disso:
 
-    shift 2
+```bash
+shift 2
+```
 
 faça isso:
 
-    shift
-    shift
+```bash
+shift
+shift
+```
 
 
 ## Comando paste e STDIN
 
 O paste do BSD precisa do - no final para indicar que os dados serão lidos da STDIN:
 
-    zzseq 5 | paste -s -d : -
+```bash
+zzseq 5 | paste -s -d : -
+```
 
 No Linux o hífen final não é necessário, mas no BSD, é.
 

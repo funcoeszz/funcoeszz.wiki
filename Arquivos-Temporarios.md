@@ -78,7 +78,7 @@ Nem sempre no /tmp
 
 Veja como é definida a `$ZZTMP`, dentro do arquivo principal [funcoeszz](../blob/master/funcoeszz):
 
-```
+```bash
 ZZTMPDIR_DFT="${TMPDIR:-/tmp}"
 ZZTMP="${ZZTMPDIR:-$ZZTMPDIR_DFT}"
 ZZTMP="${ZZTMP%/}/zz"
