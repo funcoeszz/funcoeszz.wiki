@@ -16,7 +16,7 @@ Na dúvida se uma opção é específica da versão GNU, leia as man pages de ou
 
 Há servidores por aí rodando versões bem antigas do bash, então não use aquela funcionalidade modernosa recém-implementada do bash4. Quanto menor a versão do bash que sua função funcionar, melhor.
 
-Para manter compatibilidade com o bash1, você não pode usar: arrays, `==`, `i++`, `[[`, `${!var}`, `${var/isso/aquilo}`, `${var:1:3}`, `for(;;)`, `echo $'…'`, `comando < <(comando)`, entre outros.
+Para manter compatibilidade com o bash1, você não pode usar: arrays, `==`, `i++`, `[[`, `${!var}`, `${var/isso/aquilo}`, `${var:1:3}`, `$FUNCNAME`, `for(;;)`, `echo $'…'`, `comando < <(comando)`, entre outros.
 
 Outra vantagem é que quanto mais conservador seu script, mais chances de ele funcionar em outros shells sem alteração. O Ubuntu por exemplo, instituiu o `dash` como shell padrão a partir da versão 8.04 LTS. Sua função funcionará tanto no bash quanto no dash se você evitar as funcionalidades mais modernas.
 
