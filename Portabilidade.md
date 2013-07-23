@@ -62,7 +62,7 @@ No Linux o hífen final não é necessário, mas no BSD, é.
 
 ## Comando echo
 
-As opções `-e` e `-n` não são portáveis. Prefira o comando `printf` em seu lugar.
+As opções `-e` e `-n` não são portáveis. Para piorar, em alguns sistemas, a opção `-e` é implícita, ou seja, os escapes sempre são expandidos mesmo ao chamar o `echo` sem opções. Prefira o comando `printf` em seu lugar.
 
 Mas primeiro você precisa entender uma diferença crucial entre os dois comandos: a quebra de linha no final. O `echo` normal sempre quebra a linha no final, a não ser que use a opção `-n`. Já o `printf` nunca quebra a linha, você deve informar o `\n` no final do primeiro argumento se quiser a quebra.
 
