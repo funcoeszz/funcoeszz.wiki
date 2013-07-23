@@ -37,7 +37,7 @@ A estrutura é padrão
 
 Veja o código completo da [zznatal](../blob/master/zz/zznatal.sh), que é bem simples. O procedimento de cache está bem claro: a função sempre consulta o arquivo local `$cache`. Caso ele não exista, será criado com o conteúdo do site, já filtrado.
 
-```shell
+```bash
 zznatal ()
 {
 	local url='http://www.vidanet.org.br/mensagens/feliz-natal-em-varios-idiomas'

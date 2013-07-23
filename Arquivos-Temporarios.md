@@ -11,7 +11,7 @@ Ao criar um arquivo temporário, a função deve sempre usar seu próprio nome n
 
 Por exemplo, se minha função imaginária `zzmadruga` precisar de um arquivo temporário, farei no início:
 
-```shell
+```bash
 local tmp="$ZZTMP.madruga.$$"
 ```
 
@@ -19,19 +19,19 @@ O nome real do arquivo temporário, será algo como `/tmp/zz.madruga.1234`, send
 
 Mas você nem precisa se preocupar com isso, pois deste ponto em diante, você pode referenciar o arquivo temporário simplesmente como `$tmp`:
 
-```shell
+```bash
 # Guarda resultado no arquivo temporário
 sed … | grep … | cut … > "$tmp"
 ```
 
-```shell
+```bash
 # Apaga o arquivo temporário
 rm "$tmp"
 ```
 
 Se precisar de mais de um arquivo temporário, basta criar um nome único para cada um:
 
-```shell
+```bash
 local tmp1="$ZZTMP.madruga.$$.1"
 local tmp2="$ZZTMP.madruga.$$.2"
 local tmp3="$ZZTMP.madruga.$$.3"

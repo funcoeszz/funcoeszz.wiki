@@ -60,7 +60,7 @@ As opções `-e` e `-n` não são portáveis. Prefira o comando `printf` em seu 
 
 Mas primeiro você precisa entender uma diferença crucial entre os dois comandos: a quebra de linha no final. O `echo` normal sempre quebra a linha no final, a não ser que use a opção `-n`. Já o `printf` nunca quebra a linha, você deve informar o `\n` no final do primeiro argumento se quiser a quebra.
 
-```shell
+```bash
 # Com quebra de linha
 echo 'foo'
 printf 'foo\n'
@@ -72,7 +72,7 @@ printf 'foo'
 
 Entendida esta diferença sobre a quebra de linha, estes são os comando equivalentes:
 
-```shell
+```bash
 echo -n 'foo bar'           # ERRADO
 printf %s 'foo bar'         # CERTO
 
@@ -111,7 +111,7 @@ Então evite o printf puro, sem `%s` ou `%b`. Caso o faça, assegure-se que a st
 
 As opções `-q` e `-s` não são portáveis. Em vez disso, redirecione para /dev/null:
 
-```shell
+```bash
 grep -q "foo" arquivo.txt                  # ERRADO
 grep "foo" arquivo.txt > /dev/null         # CERTO
 
@@ -122,7 +122,7 @@ grep -qs "foo" arquivo.txt                 # ERRADO
 grep "foo" arquivo.txt > /dev/null 2>&1    # CERTO
 ```
 
-```shell
+```bash
 if grep -q "foo" arquivo.txt           # ERRADO
 then
 	echo "encontrei"
@@ -162,7 +162,7 @@ O comando `switch` não é portável. Em seu lugar, use vários `if`.
 - Não use `\n` para casar múltiplas linhas. Ele só é portável se antes você usou os comandos N ou G para criar múltiplas linhas dentro do PATTERN SPACE (raro).
 - Não use `\n` na segunda parte do `s///` para inserir uma quebra de linha. Use uma quebra de linha literal, ou o comando G.
 
-```shell
+```bash
 sed '
     # Pra colocar ============ embaixo da linha "título"
 
@@ -184,7 +184,7 @@ sed '
 
 - Dentro de um script sed, somente os comentários de linha inteira são portáveis. O de meia linha, não.
 
-```shell
+```bash
 sed '
 
     # CERTO: Isso é um comentário portável

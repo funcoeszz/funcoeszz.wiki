@@ -11,7 +11,7 @@ Se você quer reativar alguma função que hoje está desativada, faça assim:
 
 Ainda dentro da pasta `off/`, faça todas as correções necessárias para que a função volte a funcionar. Teste localmente:
 
-```shell
+```bash
 cd off/              # entra na pasta
 vi zzfoobar.sh       # edita
 source zzfoobar.sh   # ativa as alterações
