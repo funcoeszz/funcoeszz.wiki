@@ -19,10 +19,10 @@ cat /etc/passwd |
 
 Na dúvida, basta olhar as funções já existentes e fazer igual. Alguns exemplos:
 
-- https://github.com/aureliojargas/funcoeszz/blob/master/zz/zzcores
-- https://github.com/aureliojargas/funcoeszz/blob/master/zz/zztabuada
-- https://github.com/aureliojargas/funcoeszz/blob/master/zz/zzgravatar
-- https://github.com/aureliojargas/funcoeszz/blob/master/zz/zzfeed
+- https://github.com/aureliojargas/funcoeszz/tree/master/zz/zzcores
+- https://github.com/aureliojargas/funcoeszz/tree/master/zz/zztabuada
+- https://github.com/aureliojargas/funcoeszz/tree/master/zz/zzgravatar
+- https://github.com/aureliojargas/funcoeszz/tree/master/zz/zzfeed
 
 
 ## Variáveis
