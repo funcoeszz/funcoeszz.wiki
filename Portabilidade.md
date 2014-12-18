@@ -76,7 +76,7 @@ echo -n 'foo'
 printf 'foo'
 ```
 
-Entendida esta diferença sobre a quebra de linha, estes são os comando equivalentes:
+Entendida esta diferença sobre a quebra de linha, estes são os comandos equivalentes:
 
 ```bash
 echo -n 'foo bar'           # ERRADO
