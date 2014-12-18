@@ -1,7 +1,7 @@
 Como reativar uma função desligada (pasta off)
 ==============================================
 
-Algumas funções param de funcionar com o tempo, geralmente porque o site original mudou. Se ninguém encontra um site novo, ou algum outro problema impede que a função funcione, ela é desativada e colocada na pasta [/off](../tree/master/off).
+Algumas funções param de funcionar com o tempo, geralmente porque o site original mudou. Se ninguém encontra um site novo, ou algum outro problema impede que a função funcione, ela é desativada e colocada na pasta [off/](../tree/master/off).
 
 Se você quer reativar alguma função que hoje está desativada, faça assim:
 
