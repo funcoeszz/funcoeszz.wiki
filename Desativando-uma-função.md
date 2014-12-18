@@ -11,26 +11,21 @@ Para desativar uma função, faça da seguinte forma:
 
 Edite o cabeçalho da função a ser desativada, incluindo uma linha que explica o desligamento. Exemplo:
 
-    # DESATIVADA: 2014-09-01 Site em modo estático. Ver issue #XXX
+    # DESATIVADA: 2014-10-31 Site foi descontinuado (veja issue #123)
 
-2) Faça o commit das mudanças
------------------------------
 
-Faça o commit da edição do cabeçalho. Na mensagem de log, deixe claro que a função foi desativada:
-
-    zzfoobar: DESATIVADA: Site em modo estático e URL de busca inexistente
-
-3) Mova o arquivo para a pasta off
+2) Mova o arquivo para a pasta off
 ----------------------------------
 
-Mova o arquivo para a pasta `off/`, fazendo assim com que esteja desativada:
+Mova o arquivo para a pasta `off/`, desativando de fato a função:
 
     cd zz
     git mv zzfoobar.sh ../off/
 
-e faça o commit desta mudança
 
-    git commit -m "zzfoobar: Desativada - parte 2."
+3) Faça o commit das mudanças
+-----------------------------
 
-Este commit em duas partes, de primeiro submeter as mudanças no código, e só depois mover o arquivo, é necessário para que o git não se perca. Se fizer tudo de uma vez é possível que o git não reconheça o conteúdo novo e ache que é um arquivo novo. Então ele irá apagar o arquivo `zz/foobar.sh` antigo e criar um arquivo novo `off/foobar.sh`, perdendo todo o histórico (`git log`).
+Faça o commit das mudanças e na mensagem de log, deixe claro que a função foi desativada:
 
+    git commit -m "zzfoobar: DESATIVADA, o site foi descontinuado (issue #123)"
