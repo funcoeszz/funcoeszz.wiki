@@ -100,7 +100,7 @@ Para memorizar:
 
 Muito cuidado ao usar o printf diretamente, sem `%s` nem `%b`. Tenha em mente que desta forma ele sempre vai expandir os backslashes e também os escapes no formato `%char` (`%s`, `%d`, `%x`, `%%`, …). E se o texto em questão tiver o caractere %, vai dar problema.
 
-```
+```console
 $ echo -e '%%%%'
 %%%%
 $ printf '%%%%'
@@ -145,7 +145,7 @@ fi
 
 Evite usá-lo em textos coloridos (com caracteres de controle), pois no BSD ele remove o caractere `Esc`. Veja um exemplo:
 
-```
+```console
 $ zzecho -f azul foo | fmt
 [44mfoo[m
 ```
