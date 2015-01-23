@@ -49,6 +49,23 @@ shift
 ```
 
 
+## Maneira portável de inserir um Tab
+
+Se você precisar inserir um Tab literal em uma variável, ou em um comando que não aceita o `\t` nativamente (como o `sed` do BSD), use o `printf` para guardá-lo numa variável:
+
+```bash
+local tab=$(printf '\t')
+
+sed "s/ /$tab/g"  # troque todos os espaços por tabs
+```
+
+Mas lembre-se que outros comandos, como o `tr` por exemplo, já aceitam o `\t` nativamente:
+
+```bash
+tr ' ' '\t'       # troque todos os espaços por tabs
+```
+
+
 ## Comando paste e STDIN
 
 O paste do BSD precisa do - no final para indicar que os dados serão lidos da STDIN:
