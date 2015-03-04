@@ -164,7 +164,18 @@ fi
 $ZZWWWDUMP http://www...
 ```
 
+O resultado deve ser composto de **linhas inteiras**, ou seja sempre deve ter a quebra `\n` no final da linha. Cuidado com comandos como `printf`, que por padrão não emitem o `\n` no final.
 
+```
+# errado
+prompt$ zzfoo bar
+BARprompt$
+
+# certo
+prompt$ zzfoo bar
+BAR
+prompt$
+```
 
 ## Bash
 
