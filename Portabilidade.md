@@ -227,3 +227,13 @@ sed '
     s/aquilo/outro/  # ERRADO: comentário não-portável
 '
 ```
+
+- Caso o texto a ser editado não possua uma quebra de linha `\n` no final, o GNU sed não a adiciona, enquanto o BSD sed sempre adiciona a quebra no final. Portanto, evite o usar o sed em textos sem a quebra de linha, sempre adicione a quebra **antes** de passar pelo sed, para garantir um comportamento igual.
+
+```console
+prinf foo | gnu-sed 's/foo/bar/'            # resultado: bar
+prinf foo | bsd-sed 's/foo/bar/'            # resultado: bar\n
+
+(prinf foo; echo) | gnu-sed 's/foo/bar/'    # resultado: bar\n
+(prinf foo; echo) | bsd-sed 's/foo/bar/'    # resultado: bar\n
+```
