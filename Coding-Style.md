@@ -195,7 +195,7 @@ Acostume-se a sempre usar aspas ao redor de todas as variáveis e textos, mesmo 
 - Ao fazer um echo, coloque aspas: `echo "Erro número $n"`
 - Se não tiver variáveis dentro, use aspas simples: `echo 'Erro número 123'`
 
-## Pegadinha do comando test
+## Comando test
 
 Ao testar o conteúdo de uma variável informada pelo usuário, ou de conteúdo desconhecido, inverta a ordem dos argumentos para evitar problemas:
 
@@ -204,14 +204,12 @@ if test "$1" = 'foo'    # errado
 if test 'foo' = "$1"    # certo
 ```
 
-Isso porque caso a variável em questão contenha algum caractere especial para o `test`, como `!` ou `(`, o comando será executado como:
+Isso porque caso a variável em questão contenha algum caractere especial para o `test`, como `!` ou `(`, dará erro de sintaxe, pois o comando será executado como:
 
 ```
 if test ! = 'foo'
 if test ( = 'foo'
 ```
-
-e dará erro de sintaxe.
 
 ## Não complique — KISS
 
