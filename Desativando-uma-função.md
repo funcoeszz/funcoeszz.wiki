@@ -19,8 +19,8 @@ Edite o cabeçalho da função a ser desativada, incluindo uma linha que explica
 
 Mova o arquivo para a pasta `off/`, desativando de fato a função:
 
-    cd zz
-    git mv zzfoobar.sh ../off/
+    git mv zz/zzfoobar.sh off/
+    git add off/zzfoobar.sh
 
 
 3) Faça o commit das mudanças
