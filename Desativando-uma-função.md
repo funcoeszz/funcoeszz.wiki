@@ -22,6 +22,10 @@ Mova o arquivo para a pasta `off/`, desativando de fato a função:
     git mv zz/zzfoobar.sh off/
     git add off/zzfoobar.sh
 
+Caso exista (deveria!), mova também o arquivo de testes para a pasta `off/testador/`:
+
+    git mv testador/zzfoobar.sh off/testador/
+    
 
 3) Faça o commit das mudanças
 -----------------------------
