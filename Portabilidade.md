@@ -183,6 +183,13 @@ O comando `switch` não é portável. Em seu lugar, use vários `if`.
 - O metacaractere `\|` não funciona no BSD sed. Não use.
 - Não use `\t`, insira um Tab literal.
 - Não use `\n` para casar múltiplas linhas. Ele só é portável se antes você usou os comandos N ou G para criar múltiplas linhas dentro do PATTERN SPACE (raro).
+- Se usar blocos `{ … }` em uma única linha, sempre feche o último comando do bloco com `;`, exemplos:
+
+```bash
+sed '/foo/{ s/x/y/ }'     # ERRO no BSD
+sed '/foo/{ s/x/y/; }'    # OK no BSD e GNU
+```
+
 - Não use `-` para significar STDIN, não funciona no BSD sed. Deixe em branco ou use `/dev/stdin`.
 
 ```bash
