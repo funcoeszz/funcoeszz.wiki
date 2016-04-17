@@ -177,19 +177,19 @@ Arrays em awk:
 
 O comando `switch` não é portável. Em seu lugar, use vários `if`.  
 O comando `close` aceita apenas um argumento. Usar "to" e "from" como argumento adicional é uma extensão GNU,
-assim como o uso de pipe e `getline` nesse formado: ` instrução |& getline `.
+da mesma forma que o uso de pipe e `getline` nesse formato: ` instrução |& getline ` também não é portável.
 
 As funções `asort`, `asorti`, `gensub`, `patsplit`, `strtonum` e `isarray`, funções com bits e de tempo não são portáveis, evite-os.  
-A função `length`, além de não ser portável no uso com arrays, não deve ser declado sem os parenteses para determinar o tamanho da linha inteira, use `length()` ou `length($0)`.  
+A função `length`, além de não ser portável no uso com arrays, não deve ser declado sem os parenteses para determinar o tamanho da linha inteira, para esse caso use `length()` ou `length($0)`.  
 Na função `match` não use o terceiro argumento, e nem o quarto argumento na função `split`, são extensões GNU.  
 O terceiro argumento das funções `gsub` e `sub` se for omitido aplica a substituição na linha corrente, mas se for declarado deve ser apenas um array, uma variável ou um campo da linha; outras opções nesse argumento não são portáveis.  
-As funções `toupper` e `tolower` funcionam bem apenas em caracteres ascii, escopo além disso os resultados são variáveis, em função da versão e locale.  
-Não use as variáveis: `ARGIND`, `BINMODE`, `ERRNO`, `FIELDWIDTHS`, `FUNCTAB`, `FPAT`, `IGNORECASE`, `LINT`, `PREC`, `PROCINFO`, `RT`, `SYMTAB`, `TEXTDOMAIN`.
+As funções `toupper` e `tolower` funcionam bem apenas em caracteres ascii, escopo além disso os resultados são variáveis em função da versão e `locale` do sistema usado.  
+Não use as variáveis de ambiente e built-in: `ARGIND`, `BINMODE`, `ERRNO`, `FIELDWIDTHS`, `FUNCTAB`, `FPAT`, `IGNORECASE`, `LINT`, `PREC`, `PROCINFO`, `RT`, `SYMTAB`, `TEXTDOMAIN`.
 
 
 Nota especial sobre o `mawk`:
  - Não suporta o uso de classe POSIX nas expressões regulares, ao invés de usar `[[:digit:]]` use `[0-9]`
- - Não suporta o uso de chaves como quantificador nas expressões regulares, então no lugar de `[0-9]{3}` use `[0-9][0-9][0-9]` ou troque `[a-z]{1,3}` por `[a-z][a-z]?[a-z]?`.
+ - Não suporta o uso de chaves como quantificador nas expressões regulares, então no lugar de `[0-9]{3}` use `[0-9][0-9][0-9]` e troque `[a-z]{1,3}` por `[a-z][a-z]?[a-z]?`.
 
 
 ## Comando sed
