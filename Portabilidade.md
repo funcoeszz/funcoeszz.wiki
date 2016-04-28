@@ -206,6 +206,7 @@ Nota especial sobre o `mawk`:
 - O metacaractere `\?` não funciona no BSD sed. Use `\{0,1\}`.
 - O metacaractere `\+` não funciona no BSD sed. Use `\{1,\}`.
 - O metacaractere `\|` não funciona no BSD sed. Não use.
+- O intervalo aberto de entrada `{,1}` não é portável, use `{0,1}`.
 - Não use `\t`, insira um Tab literal.
 - Não use `\n` para casar múltiplas linhas. Ele só é portável se antes você usou os comandos N ou G para criar múltiplas linhas dentro do PATTERN SPACE (raro).
 - Se usar blocos `{ … }` em uma única linha, sempre feche o último comando do bloco com `;`, exemplos:
