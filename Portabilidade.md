@@ -195,8 +195,14 @@ Não use as variáveis de ambiente e built-in: `ARGIND`, `BINMODE`, `ERRNO`, `FI
 Nota especial sobre o `mawk`:
 
  - Não suporta o uso de classe POSIX nas expressões regulares, ao invés de usar `[[:digit:]]` use `[0-9]`
- - Não suporta o uso de chaves como quantificador nas expressões regulares, então no lugar de `[0-9]{3}` use `[0-9][0-9][0-9]` e troque `[a-z]{1,3}` por `[a-z][a-z]?[a-z]?`.
-
+ - Não suporta o uso de chaves como quantificador nas expressões regulares, por exemplo:
+```bash
+ [0-9]{3}    =>  [0-9][0-9][0-9]
+ [a-z]{1,3}  =>  [a-z][a-z]?[a-z]?
+ [0-9]{0,1}  =>  [0-9]?`
+ [a-z]{1,}   =>  [a-z]+`
+ [a-z]{0,}   =>  [a-z]*`
+```
 
 ## Comando sed
 
