@@ -255,6 +255,17 @@ sed '
 '
 ```
 
+- Em substituições não use a flag "g" junto com um "número" da ocorrência. Para contornar isso use desvios com ajuda de "labels" e em scripts multi-linhas, inline não são portáveis. As flags "g" e "p" são permitidas juntas, assim como "número" com "p".
+```bash
+echo foooo | sed 's/o/a/2g'         # ERRO no BSD
+echo foooo | sed ':a; s/o/a/2; ta'  # ERRO no BSD
+echo foooo | sed '
+	:a
+	s/o/a/2
+	ta
+'                                   # OK no BSD e GNU
+```
+
 - Dentro de um script sed, somente os comentários de linha inteira são portáveis. O de meia linha, não.
 
 ```bash
