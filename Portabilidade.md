@@ -215,6 +215,7 @@ Nota especial sobre o `mawk`:
 - O intervalo aberto de entrada `{,1}` não é portável, use `{0,1}`.
 - Não use `\t`, insira um Tab literal.
 - Não use `\n` para casar múltiplas linhas. Ele só é portável se antes você usou os comandos N ou G para criar múltiplas linhas dentro do PATTERN SPACE (raro).
+- Se usar o comando `t label`, sempre deixe-o sozinho na linha, ou dentro de um `-e` isolado. Se colocar algo após, como em `t label; }` vai dar erro no BSD.
 - Se usar blocos `{ … }` em uma única linha, sempre feche o último comando do bloco com `;`, exemplos:
 
 ```bash
