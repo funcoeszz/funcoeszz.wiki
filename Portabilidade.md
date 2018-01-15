@@ -174,7 +174,7 @@ Arrays em awk:
 
  - Arrays multi-dimensionais do tipo `array[a][b]` é uma extensão GNU, prefira usar a forma `array[a, b]`.
  - Para apagar um array a forma usual seria o comando `delete array`, apesar de ser um padrão POSIX ainda não é implementado em todas as versões, prefira usar a função `split("", array)`.
- - Não use `length(array)` para contar os elementos de um array, use a função `split(string, array, [separado])` quando array é resultante da divisão de uma string, ou faça um laço com um contador: `for (i in array) { contador++ }`.
+ - Não use `length(array)` para contar os elementos de um array. Se o array é resultante da divisão de uma string a função `split(string, array, [separador])` já fornece esse resultado, e em outras situações faça um laço com um contador: `for (i in array) { contador++ }`.
 
 O comando `switch` não é portável. Em seu lugar, use vários `if`.
   
