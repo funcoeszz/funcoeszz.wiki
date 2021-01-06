@@ -288,3 +288,11 @@ prinf foo | bsd-sed 's/foo/bar/'            # resultado: bar\n
 (prinf foo; echo) | gnu-sed 's/foo/bar/'    # resultado: bar\n
 (prinf foo; echo) | bsd-sed 's/foo/bar/'    # resultado: bar\n
 ```
+
+- Entre dois endereçamentos evite deixar espaços entre os endereços especificados. Isso dá erro em algumas poucas versões do sed, como a do Busybox.
+```console
+sed '/foo/, /bar/ d'     # ERRADO
+sed '/foo/,/bar/ d'      # CERTO
+sed -n '1, 3p'           # ERRADO
+sed -n '1,3p'            # CERTO
+```
