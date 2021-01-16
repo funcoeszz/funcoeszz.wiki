@@ -13,7 +13,6 @@
 # Autor: Aurelio Jargas
 # Desde: 2011-05-03
 # Versão: 1
-# Licença: GPL
 # Requisitos: zzjuntalinhas
 # ----------------------------------------------------------------------------
 ```
