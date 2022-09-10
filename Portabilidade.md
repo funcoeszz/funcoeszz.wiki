@@ -4,6 +4,8 @@ Tenha sempre em mente que há uma diversidade de sistemas e configurações, e q
 
 Não use novidades, não use comandos ou opções recém-criados. Fique no arroz com feijão, mesmo que isso signifique usar comandos e pipes adicionais. **A portabilidade é mais importante que elegância e performance**. Aliás, performance e bash não combinam, nem perca tempo querendo "economizar" pipes, processos, memória, etc.
 
+Se você quiser se aprofundar mais sobre o tema portabilidade, tem um capítulo inteiro no manual do Autoconf sobre isso:
+https://www.gnu.org/savannah-checkouts/gnu/autoconf/manual/autoconf-2.71/html_node/Portable-Shell.html
 
 ## Evite as opções GNU
 
